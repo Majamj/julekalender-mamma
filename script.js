@@ -59,7 +59,7 @@ const surprises = {
     },
    
     12: {type:"text", content: "Du er utrolig sterkt Mamma, ser opp til deg hver dag ❤️"},
-    
+
     13:{
         type: 'image',
         content:'middag.png',
@@ -111,8 +111,22 @@ for (let day = 1; day <= 24; day++) {
 
     // Når noen trykker på luken
     door.addEventListener("click", function() {
+    const today = new Date();
+    const currentMonth = today.getMonth() + 1;
+    const currentDay = today.getDate();
+
+    if (currentMonth === 12 && currentDay >= day) {
         openSurprise(day);
-    });
+    } else {
+       showLockedPopup(day);
+    }
+    function showLockedPopup(day) {
+         document.getElementById("locked-message").textContent =
+        `Denne luken åpnes ${day}. desember! 🔒`;
+
+         document.getElementById("locked-popup").style.display = "flex";
+}
+});
 
 }
 function openSurprise(day) {
@@ -143,4 +157,7 @@ function showPopup(message) {
 
 function closePopup() {
     document.getElementById("popup").style.display = "none";
+}
+function closeLockedPopup() {
+    document.getElementById("locked-popup").style.display = "none";
 }
