@@ -125,7 +125,7 @@ for (let day = 1; day <= 24; day++) {
     const currentMonth = today.getMonth() + 1;
     const currentDay = today.getDate();
 
-    if (currentMonth === 12 && currentday >= day) {
+    if (currentMonth === 12 && currentDay >= day) {
         openSurprise(day);
     } else {
        showLockedPopup(day);
