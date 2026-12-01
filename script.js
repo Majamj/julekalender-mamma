@@ -7,7 +7,7 @@ const colors = [
     "#315B43",
     "#f3e0b9",
     "#9c0000",
-    "#762B35",
+    "#953148",
     "#496B50"
 ];
    
@@ -58,6 +58,11 @@ const surprises = {
     10:{type:"text", content: 'Hvorfor blir snømannen aldri sint? Han klarer alltid å holde seg kald. Hahah'
     },
    
+    11:{type:"image",
+        content: 'hår.png',
+        message:"Trenger du en ny hårfrisyre?"
+
+    },
     12: {type:"text", content: "Du er utrolig sterkt Mamma, ser opp til deg hver dag ❤️"},
 
     13:{
@@ -70,7 +75,12 @@ const surprises = {
         content:'digital.jpg',
         message:"julefilmkveld?"
     },
-    17: {
+  
+     16:{type:"image",
+        content: 'hår.png',
+        message:"Trenger du en ny hårfrisyre?"
+     },
+       17: {
         type: "image",
         content: "ansiktsmaske.jpg",
         message: "Romjuls-spa? "
@@ -115,7 +125,7 @@ for (let day = 1; day <= 24; day++) {
     const currentMonth = today.getMonth() + 1;
     const currentDay = today.getDate();
 
-    if (currentMonth === 12 && currentDay >= day) {
+    if (currentMonth === 12 && 32 >= day) {
         openSurprise(day);
     } else {
        showLockedPopup(day);
